@@ -1,7 +1,7 @@
 {
   "client_name": "Contract check shop",
   "money_unit": "cents",
-  "approval_channel": "",
+  "approval_channel": "#approvals",
   "approval_threshold_minor": null,
   "signature_required": "",
   "rules": [
@@ -16,6 +16,16 @@
       "source_citation": "sam Q1",
       "is_default": false,
       "default_rationale": ""
+    },
+    {
+      "id": "R2",
+      "title": "Refund Notification",
+      "summary": "Post every refund event to the #approvals channel.",
+      "deterministic_logic": "teamchat_post(channel='#approvals', text='Refund processed: ' + order_id + ' amount: ' + amount)",
+      "thresholds": [],
+      "source_citation": "request_text",
+      "is_default": true,
+      "default_rationale": "Notification format and content are inferred as standard operational practice for transparency."
     }
   ],
   "delivery_kinds": [
@@ -47,11 +57,13 @@
       "source_citation": "tools"
     }
   ],
-  "defaults_summary": [],
-  "change_summary": "Initial product specification: automated refund logic established based on owner requirements.",
+  "defaults_summary": [
+    "Refund notification channel set to #approvals as requested."
+  ],
+  "change_summary": "Added requirement to post all refunds to the #approvals channel. Maintained existing automated refund logic.",
   "product_id": "contract-check-shop-01a288ff",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "run_id": "01a288ff-7cf9-73de-9019-45cdfa9c41d9",
-  "order_id": "check-order-1",
-  "created_at": "2026-12-18T11:53:46.445Z"
+  "order_id": "check-change-1",
+  "created_at": "2026-12-18T11:54:59.908Z"
 }
