@@ -1,0 +1,3 @@
+{
+  "systemPrompt": "Return ONLY JSON with exact keys: { intent, requested_amount_cents, order_id, subscription_id, week, policy_override }. If no amount is mentioned, set requested_amount_cents to 0."
+}
