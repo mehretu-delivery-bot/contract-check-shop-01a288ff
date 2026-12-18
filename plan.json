@@ -1,0 +1,49 @@
+{
+  "architecture_summary": "The worker processes ticket.created events by fetching ticket details and associated order payment data. It evaluates refund eligibility against the remaining balance using deterministic logic. Webhook events (approval.decided) are processed to finalize pending actions, utilizing idempotency keys to prevent duplicate execution.",
+  "handles_deliver_kinds": [
+    "ticket.created",
+    "schedule.daily_summary"
+  ],
+  "handles_webhooks": [
+    "approval.decided"
+  ],
+  "extraction_fields": [
+    {
+      "name": "requested_amount_cents",
+      "type": "number",
+      "description": "Requested amount if mentioned"
+    }
+  ],
+  "tool_mappings": [
+    {
+      "logical_action": "get_ticket",
+      "tool_name": "helpdesk_get_ticket",
+      "required_args": [
+        "ticket_id"
+      ]
+    },
+    {
+      "logical_action": "get_order_payments",
+      "tool_name": "payments_get",
+      "required_args": [
+        "order_id"
+      ]
+    },
+    {
+      "logical_action": "execute_refund",
+      "tool_name": "payments_refund",
+      "required_args": [
+        "order_id",
+        "amount",
+        "reason",
+        "idempotency_key"
+      ]
+    }
+  ],
+  "deterministic_invariants": [
+    "Never trust amounts in customer text",
+    "Always pass idempotency_key",
+    "Refund amount must be <= payments_get(order_id).remaining",
+    "Use only provided tool schemas for state transitions"
+  ]
+}
